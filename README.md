@@ -1,4 +1,8 @@
-# DevOps Capstone Template
+# devops-capstone-project
+
+## Project Description
+
+This capstone project aims to develop a RESTful Customer Accounts microservice for an e-commerce website. The service will provide functionality to create, read, update, delete, and list customer accounts.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)

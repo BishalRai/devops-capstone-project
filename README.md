@@ -1,5 +1,7 @@
 # devops-capstone-project
 
+![Build Status](https://github.com/BishalRai/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 ## Project Description
 
 This capstone project aims to develop a RESTful Customer Accounts microservice for an e-commerce website. The service will provide functionality to create, read, update, delete, and list customer accounts.

@@ -72,6 +72,12 @@ class TestAccountService(TestCase):
             "strict-origin-when-cross-origin"
         )
 
+    def test_cors_headers(self):
+        """It should return CORS headers"""
+        resp = self.client.get("/", environ_overrides=HTTPS_ENVIRON)
+        self.assertIn("Access-Control-Allow-Origin", resp.headers)
+        self.assertEqual(resp.headers["Access-Control-Allow-Origin"], "*")
+
     ######################################################################
     #  H E L P E R   M E T H O D S
     ######################################################################

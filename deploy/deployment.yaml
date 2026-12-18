@@ -1,4 +1,3 @@
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -19,7 +18,7 @@ spec:
         app: accounts
     spec:
       containers:
-      - image: us.icr.io/sn-labs-t1rabi00/accounts:1
+      - image: IMAGE_NAME_HERE
         name: accounts
         env:
         - name: DATABASE_HOST

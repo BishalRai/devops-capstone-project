@@ -68,7 +68,16 @@ def create_accounts():
 # READ AN ACCOUNT
 ######################################################################
 
-# ... place you code here to READ an account ...
+@app.route("/accounts/<int:id>", methods=["GET"])
+def read_account(id):
+    """Reads an Account"""
+    app.logger.info("Request to read Account with id: %s", id)
+
+    account = Account.find(id)
+    if account is None:
+        abort(status.HTTP_404_NOT_FOUND, f"Account with id '{id}' was not found.")
+
+    return jsonify(account.serialize()), status.HTTP_200_OK
 
 
 ######################################################################

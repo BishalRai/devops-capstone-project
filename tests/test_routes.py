@@ -11,13 +11,15 @@ from unittest import TestCase
 from tests.factories import AccountFactory
 from service.common import status  # HTTP Status Codes
 from service.models import db, Account, init_db
-from service.routes import app
+from service import app, talisman
 
 DATABASE_URI = os.getenv(
     "DATABASE_URI", "postgresql://postgres:postgres@localhost:5432/postgres"
 )
 
 BASE_URL = "/accounts"
+
+HTTPS_ENVIRON = {'wsgi.url_scheme': 'https'}
 
 
 ######################################################################
@@ -30,6 +32,7 @@ class TestAccountService(TestCase):
     def setUpClass(cls):
         """Run once before all tests"""
         app.config["TESTING"] = True
+        talisman.force_https = False
         app.config["DEBUG"] = False
         app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URI
         app.logger.setLevel(logging.CRITICAL)
@@ -49,6 +52,25 @@ class TestAccountService(TestCase):
     def tearDown(self):
         """Runs once after each test case"""
         db.session.remove()
+
+    def test_security_headers(self):
+        """It should return security headers"""
+        resp = self.client.get("/", environ_overrides=HTTPS_ENVIRON)
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+        self.assertIn("X-Frame-Options", resp.headers)
+        self.assertEqual(resp.headers["X-Frame-Options"], "SAMEORIGIN")
+        self.assertIn("X-Content-Type-Options", resp.headers)
+        self.assertEqual(resp.headers["X-Content-Type-Options"], "nosniff")
+        self.assertIn("Content-Security-Policy", resp.headers)
+        self.assertEqual(
+            resp.headers["Content-Security-Policy"],
+            "default-src 'self'; object-src 'none'"
+        )
+        self.assertIn("Referrer-Policy", resp.headers)
+        self.assertEqual(
+            resp.headers["Referrer-Policy"],
+            "strict-origin-when-cross-origin"
+        )
 
     ######################################################################
     #  H E L P E R   M E T H O D S
